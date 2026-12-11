@@ -8,7 +8,7 @@ requires-python = ">=3.11"
 dependencies = [
     "slack-sdk>=3.27",  # live Slack Web API client
     "click>=8.5.0",  # CLI
-    "tomlkit>=0.13",  # read/write ssd.toml (stdlib tomllib is read-only)
+    "tomlkit>=0.15.1",  # read/write ssd.toml (stdlib tomllib is read-only)
     "orjson>=3.12.0",  # fast dump JSON read/write
 ]
 
@@ -31,9 +31,9 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0",
+    "pytest>=9.1.1",
     "pytest-mock>=3.12",
-    "ruff>=0.15.18",
+    "ruff>=0.16.8",
     "mypy>=1.11",
 ]
 
