@@ -123,14 +123,5 @@ def test_chrome_d_cookie_returns_none_when_cryptography_missing(tmp_path, monkey
 
 
 def test_missing_optional_extras_lists_absent_packages(monkeypatch):
-    import builtins
-
-    real_import = builtins.__import__
-
-    def _block(name: str, *args: object, **kwargs: object):
-        if name in {"cryptography", "plyvel"} or name.startswith(("cryptography.", "plyvel.")):
-            raise ImportError("blocked")
-        return real_import(name, *args, **kwargs)
-
-    monkeypatch.setattr(builtins, "__import__", _block)
+    monkeypatch.setattr(token_mod.importlib.util, "find_spec", lambda _name: None)
     assert token_mod.missing_optional_extras() == ["chrome", "leveldb"]
