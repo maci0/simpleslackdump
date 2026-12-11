@@ -31,15 +31,12 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
-      - name: Sync deps
-        # Locked install so the SBOM matches the committed uv.lock tree.
-        # Include extras so optional chrome/leveldb packages appear in the inventory.
-        run: uv sync --locked --all-extras --group dev
       - name: Export CycloneDX SBOM and hashed requirements
+        # Export optional dependencies directly from the lock without building native extras.
         run: |
-          uv export --frozen --format cyclonedx1.5 --no-emit-workspace --all-extras --group dev \
+          uv export --locked --format cyclonedx1.5 --no-emit-workspace --all-extras --group dev \
             -o sbom.cdx.json
-          uv export --frozen --no-emit-workspace --all-extras --group dev \
+          uv export --locked --no-emit-workspace --all-extras --group dev \
             -o sbom-requirements.txt
       - name: Upload SBOM artifacts
         uses: actions/upload-artifact@v7
