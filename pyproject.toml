@@ -9,7 +9,7 @@ dependencies = [
     "slack-sdk>=3.27",  # live Slack Web API client
     "click>=8.5.1",  # CLI
     "tomlkit>=0.15.1",  # read/write ssd.toml (stdlib tomllib is read-only)
-    "orjson>=3.12.0",  # fast dump JSON read/write
+    "orjson>=3.13.0",  # fast dump JSON read/write
 ]
 
 [project.optional-dependencies]
